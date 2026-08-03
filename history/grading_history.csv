@@ -1,0 +1,484 @@
+student,question,score,subject,answer
+abc,"Assignment Metadata & InstructionsCourse: ISM 6205 - Data Warehousing & Business Intelligence  Assignment Title: Dimensional Modeling & Architecture Design  Total Points: 100 Points  Due Date: Module 4  Business Scenario: RetailMax is a national chain with over 200 retail stores across the United States. The leadership team wants to establish a modern Enterprise Data Warehouse (EDW) to analyze store sales performance across different locations, product categories, and time periods.  Assignment Questions Provided to StudentsQuestion 1: Dimensional Modeling Design (40 Points)Design a Star Schema tailored for tracking retail Point-of-Sale (POS) transactions. Your response must explicitly identify:  Fact Table: Define the precise table grain, foreign keys, and at least 3 additive numerical measures.  Dimension Tables: Define at least three dimension tables (e.g., Date, Product, Store), specifying primary keys and key descriptive attributes for each.  Question 2: Data Warehouse Architecture (30 Points)Differentiate between the Ralph Kimball (Dimensional Data Mart) approach and the Bill Inmon (Corporate Information Factory) approach.  Compare both methodologies in terms of architecture, speed to delivery, and modeling structure.  Recommend one approach for RetailMax and justify your decision based on business needs.  Question 3: ETL & Slowly Changing Dimensions (30 Points)Explain the concept of Slowly Changing Dimensions (SCD) in enterprise data warehousing.  Define and contrast SCD Type 1 and SCD Type 2 implementation techniques.  Explain which SCD strategy you would apply to the Customer dimension when a customer updates their residential home address, providing operational justification.  ","Score: 7.6/10
+
+Strengths:
+*   **Question 1 (Dimensional Modeling):**
+    *   Correctly identified foreign keys for the fact table (`date_key`, `store_key`, `product_key`, `customer_key`).
+    *   Provided appropriate dimension tables (`dim_date`, `dim_store`, `dim_product`, `dim_customer`) with primary keys and relevant descriptive attributes.
+    *   Implemented surrogate keys with `AUTO_INCREMENT` and natural keys with `UNIQUE` constraints where appropriate.
+    *   Provided correct SQL DDL for the star schema structure.
+*   **Question 2 (Data Warehouse Architecture):**
+    *   Accurately differentiated between the Inmon and Kimball paradigms in terms of modeling structure (3NF vs. star schema), and speed to delivery (long vs. fast).
+    *   Provided a clear and well-justified recommendation for the Kimball Architecture for RetailMax, aligning with business needs for fast OLAP response times and quick BI reporting.
+*   **Question 3 (ETL & SCD):**
+    *   Correctly identified SCD Type 2 as the appropriate strategy for handling customer address updates.
+    *   Provided a sound operational justification for using SCD Type 2 to preserve historical accuracy.
+    *   Implemented the SCD Type 2 logic correctly using SQL `UPDATE` (to expire old record) and `INSERT` (to create new record).
+
+Missing Points:
+*   **Question 1 (Dimensional Modeling):**
+    *   Did not explicitly state the precise grain of the `fact_sales` table (e.g., ""atomic line-item representing individual scanning events"").
+    *   The list of additive numerical measures could be more comprehensive; `unit_price` is typically semi-additive, and `cost_amount` was not included. `total_revenue` was present but not explicitly defined as a calculated column.
+    *   Did not explicitly identify `receipt_number` as a degenerate dimension.
+    *   Dimension attributes were less detailed than the model answer in several instances (e.g., `dim_date` missing `day_of_week`, `day_of_month`, `day_of_year`, `week_of_year`, `month_name`; `dim_store` and `dim_customer` missing `zip_code`; `dim_product` missing `brand`).
+    *   Less consistent application of `NOT NULL` constraints and optimal data types (e.g., using `INT` for `month_num`, `quarter_num`, `year_num`, `is_weekend` instead of `TINYINT`/`SMALLINT`/`BOOLEAN`).
+*   **Question 3 (ETL & SCD):**
+    *   Did not provide a general explanation of the concept of Slowly Changing Dimensions.
+    *   Did not explicitly define and contrast SCD Type 1 and SCD Type 2 implementation techniques as requested by the prompt, focusing solely on Type 2 in the context of the customer address change.
+
+Feedback:
+Alex, your submission demonstrates a solid understanding of core data warehousing concepts, particularly in applying dimensional modeling principles and architectural choices. Your DDL for the star schema is largely correct, and your architectural recommendation for RetailMax is well-reasoned.
+
+To improve, focus on providing more explicit and comprehensive answers, especially when the prompt asks for definitions and comparisons. For Question 1, explicitly stating the fact table grain and ensuring your dimension tables are as rich as possible with descriptive attributes will enhance their analytical utility. Also, pay close attention to data types and `NOT NULL` constraints in your DDL for robustness. For Question 3, remember to address all parts of the question directly; a general explanation of SCDs and a clear contrast between Type 1 and Type 2 were expected before diving into the specific application. Overall, a good effort with room for refinement in detail and completeness.",,
+abc,"Assignment Metadata & InstructionsCourse: ISM 6205 - Data Warehousing & Business Intelligence  Assignment Title: Dimensional Modeling & Architecture Design  Total Points: 100 Points  Due Date: Module 4  Business Scenario: RetailMax is a national chain with over 200 retail stores across the United States. The leadership team wants to establish a modern Enterprise Data Warehouse (EDW) to analyze store sales performance across different locations, product categories, and time periods.  Assignment Questions Provided to StudentsQuestion 1: Dimensional Modeling Design (40 Points)Design a Star Schema tailored for tracking retail Point-of-Sale (POS) transactions. Your response must explicitly identify:  Fact Table: Define the precise table grain, foreign keys, and at least 3 additive numerical measures.  Dimension Tables: Define at least three dimension tables (e.g., Date, Product, Store), specifying primary keys and key descriptive attributes for each.  Question 2: Data Warehouse Architecture (30 Points)Differentiate between the Ralph Kimball (Dimensional Data Mart) approach and the Bill Inmon (Corporate Information Factory) approach.  Compare both methodologies in terms of architecture, speed to delivery, and modeling structure.  Recommend one approach for RetailMax and justify your decision based on business needs.  Question 3: ETL & Slowly Changing Dimensions (30 Points)Explain the concept of Slowly Changing Dimensions (SCD) in enterprise data warehousing.  Define and contrast SCD Type 1 and SCD Type 2 implementation techniques.  Explain which SCD strategy you would apply to the Customer dimension when a customer updates their residential home address, providing operational justification.  ","Score: 7.6/10
+
+Strengths:
+*   **Question 1 (Dimensional Modeling):**
+    *   Correctly identified foreign keys for the fact table (`date_key`, `store_key`, `product_key`, `customer_key`).
+    *   Provided appropriate dimension tables (`dim_date`, `dim_store`, `dim_product`, `dim_customer`) with primary keys and relevant descriptive attributes.
+    *   Implemented surrogate keys with `AUTO_INCREMENT` and natural keys with `UNIQUE` constraints where appropriate.
+    *   Provided correct SQL DDL for the star schema structure.
+*   **Question 2 (Data Warehouse Architecture):**
+    *   Accurately differentiated between the Inmon and Kimball paradigms in terms of modeling structure (3NF vs. star schema), and speed to delivery (long vs. fast).
+    *   Provided a clear and well-justified recommendation for the Kimball Architecture for RetailMax, aligning with business needs for fast OLAP response times and quick BI reporting.
+*   **Question 3 (ETL & SCD):**
+    *   Correctly identified SCD Type 2 as the appropriate strategy for handling customer address updates.
+    *   Provided a sound operational justification for using SCD Type 2 to preserve historical accuracy.
+    *   Implemented the SCD Type 2 logic correctly using SQL `UPDATE` (to expire old record) and `INSERT` (to create new record).
+
+Missing Points:
+*   **Question 1 (Dimensional Modeling):**
+    *   Did not explicitly state the precise grain of the `fact_sales` table (e.g., ""atomic line-item representing individual scanning events"").
+    *   The list of additive numerical measures could be more comprehensive; `unit_price` is typically semi-additive, and `cost_amount` was not included. `total_revenue` was present but not explicitly defined as a calculated column.
+    *   Did not explicitly identify `receipt_number` as a degenerate dimension.
+    *   Dimension attributes were less detailed than the model answer in several instances (e.g., `dim_date` missing `day_of_week`, `day_of_month`, `day_of_year`, `week_of_year`, `month_name`; `dim_store` and `dim_customer` missing `zip_code`; `dim_product` missing `brand`).
+    *   Less consistent application of `NOT NULL` constraints and optimal data types (e.g., using `INT` for `month_num`, `quarter_num`, `year_num`, `is_weekend` instead of `TINYINT`/`SMALLINT`/`BOOLEAN`).
+*   **Question 3 (ETL & SCD):**
+    *   Did not provide a general explanation of the concept of Slowly Changing Dimensions.
+    *   Did not explicitly define and contrast SCD Type 1 and SCD Type 2 implementation techniques as requested by the prompt, focusing solely on Type 2 in the context of the customer address change.
+
+Feedback:
+Alex, your submission demonstrates a solid understanding of core data warehousing concepts, particularly in applying dimensional modeling principles and architectural choices. Your DDL for the star schema is largely correct, and your architectural recommendation for RetailMax is well-reasoned.
+
+To improve, focus on providing more explicit and comprehensive answers, especially when the prompt asks for definitions and comparisons. For Question 1, explicitly stating the fact table grain and ensuring your dimension tables are as rich as possible with descriptive attributes will enhance their analytical utility. Also, pay close attention to data types and `NOT NULL` constraints in your DDL for robustness. For Question 3, remember to address all parts of the question directly; a general explanation of SCDs and a clear contrast between Type 1 and Type 2 were expected before diving into the specific application. Overall, a good effort with room for refinement in detail and completeness.",,
+ddd,"Assignment Metadata & InstructionsCourse: ISM 6205 - Data Warehousing & Business Intelligence  Assignment Title: Dimensional Modeling & Architecture Design  Total Points: 100 Points  Due Date: Module 4  Business Scenario: RetailMax is a national chain with over 200 retail stores across the United States. The leadership team wants to establish a modern Enterprise Data Warehouse (EDW) to analyze store sales performance across different locations, product categories, and time periods.  Assignment Questions Provided to StudentsQuestion 1: Dimensional Modeling Design (40 Points)Design a Star Schema tailored for tracking retail Point-of-Sale (POS) transactions. Your response must explicitly identify:  Fact Table: Define the precise table grain, foreign keys, and at least 3 additive numerical measures.  Dimension Tables: Define at least three dimension tables (e.g., Date, Product, Store), specifying primary keys and key descriptive attributes for each.  Question 2: Data Warehouse Architecture (30 Points)Differentiate between the Ralph Kimball (Dimensional Data Mart) approach and the Bill Inmon (Corporate Information Factory) approach.  Compare both methodologies in terms of architecture, speed to delivery, and modeling structure.  Recommend one approach for RetailMax and justify your decision based on business needs.  Question 3: ETL & Slowly Changing Dimensions (30 Points)Explain the concept of Slowly Changing Dimensions (SCD) in enterprise data warehousing.  Define and contrast SCD Type 1 and SCD Type 2 implementation techniques.  Explain which SCD strategy you would apply to the Customer dimension when a customer updates their residential home address, providing operational justification.  ","Score: 8.0/10
+
+**Strengths:**
+*   **Question 1 (Dimensional Modeling):**
+    *   Well-structured DDL for the star schema, correctly using surrogate integer keys and defining foreign key relationships.
+    *   Correctly identified `receipt_number` as a degenerate dimension.
+    *   Included several appropriate additive measures (`units_sold`, `discount_amount`, `total_revenue`).
+    *   The `dim_customer` table correctly incorporates attributes for SCD Type 2 implementation (`effective_date`, `expiration_date`, `is_active_flag`).
+*   **Question 2 (Data Warehouse Architecture):**
+    *   Provided a clear and concise differentiation between the Inmon and Kimball paradigms, covering architecture, speed to delivery, and modeling structure.
+    *   Made a strong and well-justified recommendation for the Kimball Architecture for RetailMax, aligning with the business needs for fast OLAP response times and quick BI reporting deployment.
+*   **Question 3 (ETL & SCD):**
+    *   Correctly identified SCD Type 2 as the appropriate strategy for handling customer address changes to preserve historical accuracy.
+    *   Provided accurate and complete SQL DDL for implementing SCD Type 2, demonstrating the update of the old record and insertion of the new record.
+
+**Missing Points:**
+*   **Question 1 (Dimensional Modeling):**
+    *   **Fact Table Grain:** The precise grain of the `fact_sales` table was not explicitly defined (e.g., ""atomic line-item representing individual scanning events"").
+    *   **Measures:** A crucial additive measure, `cost_amount`, was missing from the `fact_sales` table, which is essential for profitability analysis in a retail context.
+    *   **Dimension Attributes:**
+        *   `Dim_Date`: Missing several key descriptive attributes such as `day_of_week`, `day_of_month`, `day_of_year`, `week_of_year`, and `month_name`. The `is_weekend` flag could be a `BOOLEAN` type for better semantic clarity.
+        *   `Dim_Store`: Missing `zip_code`.
+        *   `Dim_Product`: Missing `brand`.
+        *   `Dim_Customer`: Used `full_name` instead of separate `first_name` and `last_name`, and was missing `zip_code`.
+*   **Question 3 (ETL & SCD):**
+    *   **SCD Concept Explanation:** The answer did not explicitly explain the general concept of Slowly Changing Dimensions before diving into types.
+    *   **SCD Type 1 Definition/Contrast:** While SCD Type 2 was correctly applied and justified, the answer did not explicitly define and contrast SCD Type 1 as a general technique, which was requested in the prompt.
+
+**Feedback:**
+Alex, your submission demonstrates a solid understanding of core data warehousing concepts, particularly in dimensional modeling and architectural paradigms. Your DDL for the star schema is well-structured, and your architectural recommendation for RetailMax is spot-on with excellent justification. The SCD Type 2 implementation with SQL is also very strong.
+
+To achieve full marks, focus on providing more comprehensive details as requested by the prompt. For Question 1, explicitly stating the fact table grain is fundamental. Additionally, enriching your dimension tables with a wider array of descriptive attributes (especially `Dim_Date`) and including all critical measures (like `cost_amount` for sales profitability) will make your model more robust for analytical needs. For Question 3, ensure you explicitly define the general concept of SCDs and clearly differentiate between Type 1 and Type 2 before applying a specific strategy. These improvements will elevate your answers from good to excellent. Keep up the great work!",,
+kkk,"Assignment Metadata & InstructionsCourse: ISM 6205 - Data Warehousing & Business Intelligence  Assignment Title: Dimensional Modeling & Architecture Design  Total Points: 100 Points  Due Date: Module 4  Business Scenario: RetailMax is a national chain with over 200 retail stores across the United States. The leadership team wants to establish a modern Enterprise Data Warehouse (EDW) to analyze store sales performance across different locations, product categories, and time periods.  Assignment Questions Provided to StudentsQuestion 1: Dimensional Modeling Design (40 Points)Design a Star Schema tailored for tracking retail Point-of-Sale (POS) transactions. Your response must explicitly identify:  Fact Table: Define the precise table grain, foreign keys, and at least 3 additive numerical measures.  Dimension Tables: Define at least three dimension tables (e.g., Date, Product, Store), specifying primary keys and key descriptive attributes for each.  Question 2: Data Warehouse Architecture (30 Points)Differentiate between the Ralph Kimball (Dimensional Data Mart) approach and the Bill Inmon (Corporate Information Factory) approach.  Compare both methodologies in terms of architecture, speed to delivery, and modeling structure.  Recommend one approach for RetailMax and justify your decision based on business needs.  Question 3: ETL & Slowly Changing Dimensions (30 Points)Explain the concept of Slowly Changing Dimensions (SCD) in enterprise data warehousing.  Define and contrast SCD Type 1 and SCD Type 2 implementation techniques.  Explain which SCD strategy you would apply to the Customer dimension when a customer updates their residential home address, providing operational justification.  ","Score: 8.0/10
+
+**Strengths:**
+*   **Question 1 (Dimensional Modeling):**
+    *   Well-structured DDL for the star schema, correctly using surrogate integer keys and defining foreign key relationships.
+    *   Correctly identified `receipt_number` as a degenerate dimension.
+    *   Included several appropriate additive measures (`units_sold`, `discount_amount`, `total_revenue`).
+    *   The `dim_customer` table correctly incorporates attributes for SCD Type 2 implementation (`effective_date`, `expiration_date`, `is_active_flag`).
+*   **Question 2 (Data Warehouse Architecture):**
+    *   Provided a clear and concise differentiation between the Inmon and Kimball paradigms, covering architecture, speed to delivery, and modeling structure.
+    *   Made a strong and well-justified recommendation for the Kimball Architecture for RetailMax, aligning with the business needs for fast OLAP response times and quick BI reporting deployment.
+*   **Question 3 (ETL & SCD):**
+    *   Correctly identified SCD Type 2 as the appropriate strategy for handling customer address changes to preserve historical accuracy.
+    *   Provided accurate and complete SQL DDL for implementing SCD Type 2, demonstrating the update of the old record and insertion of the new record.
+
+**Missing Points:**
+*   **Question 1 (Dimensional Modeling):**
+    *   **Fact Table Grain:** The precise grain of the `fact_sales` table was not explicitly defined (e.g., ""atomic line-item representing individual scanning events"").
+    *   **Measures:** A crucial additive measure, `cost_amount`, was missing from the `fact_sales` table, which is essential for profitability analysis in a retail context.
+    *   **Dimension Attributes:**
+        *   `Dim_Date`: Missing several key descriptive attributes such as `day_of_week`, `day_of_month`, `day_of_year`, `week_of_year`, and `month_name`. The `is_weekend` flag could be a `BOOLEAN` type for better semantic clarity.
+        *   `Dim_Store`: Missing `zip_code`.
+        *   `Dim_Product`: Missing `brand`.
+        *   `Dim_Customer`: Used `full_name` instead of separate `first_name` and `last_name`, and was missing `zip_code`.
+*   **Question 3 (ETL & SCD):**
+    *   **SCD Concept Explanation:** The answer did not explicitly explain the general concept of Slowly Changing Dimensions before diving into types.
+    *   **SCD Type 1 Definition/Contrast:** While SCD Type 2 was correctly applied and justified, the answer did not explicitly define and contrast SCD Type 1 as a general technique, which was requested in the prompt.
+
+**Feedback:**
+Alex, your submission demonstrates a solid understanding of core data warehousing concepts, particularly in dimensional modeling and architectural paradigms. Your DDL for the star schema is well-structured, and your architectural recommendation for RetailMax is spot-on with excellent justification. The SCD Type 2 implementation with SQL is also very strong.
+
+To achieve full marks, focus on providing more comprehensive details as requested by the prompt. For Question 1, explicitly stating the fact table grain is fundamental. Additionally, enriching your dimension tables with a wider array of descriptive attributes (especially `Dim_Date`) and including all critical measures (like `cost_amount` for sales profitability) will make your model more robust for analytical needs. For Question 3, ensure you explicitly define the general concept of SCDs and clearly differentiate between Type 1 and Type 2 before applying a specific strategy. These improvements will elevate your answers from good to excellent. Keep up the great work!",,
+MMM,"Assignment Metadata & InstructionsCourse: ISM 6205 - Data Warehousing & Business Intelligence  Assignment Title: Dimensional Modeling & Architecture Design  Total Points: 100 Points  Due Date: Module 4  Business Scenario: RetailMax is a national chain with over 200 retail stores across the United States. The leadership team wants to establish a modern Enterprise Data Warehouse (EDW) to analyze store sales performance across different locations, product categories, and time periods.  Assignment Questions Provided to StudentsQuestion 1: Dimensional Modeling Design (40 Points)Design a Star Schema tailored for tracking retail Point-of-Sale (POS) transactions. Your response must explicitly identify:  Fact Table: Define the precise table grain, foreign keys, and at least 3 additive numerical measures.  Dimension Tables: Define at least three dimension tables (e.g., Date, Product, Store), specifying primary keys and key descriptive attributes for each.  Question 2: Data Warehouse Architecture (30 Points)Differentiate between the Ralph Kimball (Dimensional Data Mart) approach and the Bill Inmon (Corporate Information Factory) approach.  Compare both methodologies in terms of architecture, speed to delivery, and modeling structure.  Recommend one approach for RetailMax and justify your decision based on business needs.  Question 3: ETL & Slowly Changing Dimensions (30 Points)Explain the concept of Slowly Changing Dimensions (SCD) in enterprise data warehousing.  Define and contrast SCD Type 1 and SCD Type 2 implementation techniques.  Explain which SCD strategy you would apply to the Customer dimension when a customer updates their residential home address, providing operational justification.  ","Score:
+86/100
+
+Strengths:
+*   **Question 1 (Dimensional Modeling):**
+    *   Correctly identified the core components of a star schema (fact table, dimension tables).
+    *   Fact table design is solid, including appropriate foreign keys, a degenerate dimension (`receipt_number`), and multiple additive measures (`units_sold`, `discount_amount`, `total_revenue`).
+    *   Dimension tables are generally well-structured with primary keys and relevant attributes.
+    *   Correctly incorporated SCD Type 2 attributes (`effective_date`, `expiration_date`, `is_active_flag`) into the `dim_customer` table.
+    *   Good use of SQL DDL syntax, including `PRIMARY KEY`, `AUTO_INCREMENT`, `UNIQUE`, and `REFERENCES`.
+*   **Question 2 (Data Warehouse Architecture):**
+    *   Provided clear and accurate differentiation between the Inmon and Kimball approaches, covering architecture, speed to delivery, and modeling structure.
+    *   Made a well-justified recommendation for the Kimball approach for RetailMax, aligning with the business needs for agile delivery and fast OLAP performance.
+*   **Question 3 (ETL & SCD):**
+    *   Correctly identified SCD Type 2 as the appropriate strategy for handling customer address changes.
+    *   Provided a valid operational justification for using SCD Type 2 (preserving historical accuracy for past transactions).
+    *   Demonstrated a strong understanding of SCD Type 2 implementation with accurate SQL DDL for updating and inserting customer records.
+
+Missing Points:
+*   **Question 1 (Dimensional Modeling):**
+    *   Did not explicitly state the fact table grain, though it was implicitly correct based on the DDL.
+    *   `Dim_Date` table is less comprehensive than the model, missing several useful time attributes (e.g., `day_of_week`, `day_of_month`, `day_of_year`, `week_of_year`, `month_name`).
+    *   `Dim_Store` and `Dim_Product` tables are missing a few descriptive attributes (e.g., `zip_code` for store, `brand` for product).
+    *   `Dim_Customer` uses `full_name` instead of separate `first_name` and `last_name`, which is less flexible for analytical purposes. It also missed `zip_code`.
+    *   The `fact_sales` table could have included `cost_amount` and used a `GENERATED ALWAYS AS` column for `total_revenue` for better data integrity and efficiency.
+*   **Question 3 (ETL & SCD):**
+    *   Did not explicitly explain the general concept of Slowly Changing Dimensions (SCDs) as requested.
+    *   The definition and contrast between SCD Type 1 and Type 2 were brief and lacked the explicit detail provided in the model answer regarding how each type handles historical data (e.g., Type 1 overwrites, Type 2 creates new records).
+
+Feedback:
+Alex, your submission demonstrates a solid understanding of dimensional modeling and data warehousing concepts. Your ability to translate business requirements into a functional star schema and implement SCD Type 2 logic is commendable.
+
+For **Question 1**, your star schema design is fundamentally sound, with correctly identified fact and dimension tables, appropriate foreign keys, and additive measures. You also correctly incorporated SCD Type 2 attributes into your `dim_customer` table. To enhance your design further, consider making your `dim_date` table more comprehensive by including a wider range of temporal attributes, as these are invaluable for time-based analysis. Additionally, ensure all relevant descriptive attributes are included in your dimension tables (e.g., `zip_code` for `Dim_Store` and `Dim_Customer`, `brand` for `Dim_Product`). Breaking `full_name` into `first_name` and `last_name` in `Dim_Customer` would also offer greater analytical flexibility. Explicitly stating the grain of your fact table is also a good practice.
+
+Your response to **Question 2** was excellent. You clearly differentiated between the Inmon and Kimball approaches and provided a well-reasoned justification for recommending the Kimball architecture for RetailMax, directly linking it to the business's need for agile delivery and fast OLAP performance.
+
+For **Question 3**, you correctly identified and implemented SCD Type 2 for the customer address change scenario, demonstrating a practical understanding of its application and providing accurate SQL. However, your explanation of the general concept of Slowly Changing Dimensions and the explicit contrast between Type 1 and Type 2 could be more detailed. Ensure you clearly define what each type entails and how they differ in their approach to managing historical data changes.
+
+Overall, a strong performance. Focus on adding more detail and comprehensiveness in your explanations and dimension attribute selection to achieve full marks.",DATA WAREHOUSE,"Student Technical Assignment Submission
+Submitted by Alex Chen (USF-982341)
+Student Name: Alex Chen | Student ID: USF-982341
+Course: ISM 6205 - Data Warehousing & Business Intelligence
+Assignment Submission: Dimensional Modeling & Architecture Design
+1. Star Schema Physical Architecture
+Below is the SQL DDL implementation for the RetailMax point-of-sale star schema. The design utilizes surrogate integer keys for efficiency
+and defines constraints to ensure relational integrity.
+CREATE TABLE dim_date (
+    date_key INT PRIMARY KEY,
+    full_date DATE NOT NULL,
+    day_name VARCHAR(10),
+    month_num INT,
+    quarter_num INT,
+    year_num INT,
+    is_weekend INT
+);
+CREATE TABLE dim_store (
+    store_key INT PRIMARY KEY AUTO_INCREMENT,
+    store_code VARCHAR(20) UNIQUE,
+    store_name VARCHAR(100),
+    city VARCHAR(50),
+    state VARCHAR(2),
+    region VARCHAR(20)
+);
+CREATE TABLE dim_product (
+    product_key INT PRIMARY KEY AUTO_INCREMENT,
+    sku_code VARCHAR(30) UNIQUE,
+    product_name VARCHAR(100),
+    category_name VARCHAR(50),
+    unit_cost DECIMAL(10,2)
+);
+CREATE TABLE dim_customer (
+    customer_key INT PRIMARY KEY AUTO_INCREMENT,
+    customer_id VARCHAR(30),
+    full_name VARCHAR(100),
+    email_address VARCHAR(100),
+    street_address VARCHAR(150),
+    city VARCHAR(50),
+    state VARCHAR(2),
+    effective_date TIMESTAMP,
+    expiration_date TIMESTAMP,
+    is_active_flag INT
+);
+CREATE TABLE fact_sales (
+    sales_id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    date_key INT REFERENCES dim_date(date_key),
+    store_key INT REFERENCES dim_store(store_key),
+    product_key INT REFERENCES dim_product(product_key),
+    customer_key INT REFERENCES dim_customer(customer_key),
+    receipt_number VARCHAR(50),
+    units_sold INT,
+    unit_price DECIMAL(10,2),
+    discount_amount DECIMAL(10,2),
+    total_revenue DECIMAL(10,2)
+);
+2. Data Warehouse Architecture Strategy
+• Inmon Paradigm: Normalizes data into 3NF before populating dependent data marts. Guarantees a single version of truth across the
+enterprise but suffers from long implementation timelines.
+• Kimball Paradigm: Models data directly into dimensional star schemas (data marts) around business processes, linked by conformed
+dimensions. Delivers faster time-to-value and superior query performance.
+Decision for RetailMax: I recommend the Kimball Architecture. Retail analytics prioritized fast OLAP response times for store managers
+and quick deployment for BI reporting tools like Power BI.
+3. ETL Pipeline Implementation for SCD Type 2
+When a customer changes their residential address, SCD Type 2 must be used to preserve historical accuracy for past transactions.
+-- Step 1: Expire current customer profile record
+UPDATE dim_customer
+SET expiration_date = CURRENT_TIMESTAMP(),
+    is_active_flag = 0
+WHERE customer_id = 'CUST-10029' AND is_active_flag = 1;
+-- Step 2: Create new row with updated address and active status
+INSERT INTO dim_customer (
+    customer_id, full_name, email_address, street_address, city, state, effective_date, expiration_date, is_active_flag
+)
+VALUES (
+    'CUST-10029', 'Alex Chen', 'achen@usf.edu', '4202 E Fowler Ave', 'Tampa', 'FL',
+    CURRENT_TIMESTAMP(), '9999-12-31 23:59:59', 1
+);
+"
+MMM,"Assignment Metadata & InstructionsCourse: ISM 6205 - Data Warehousing & Business Intelligence  Assignment Title: Dimensional Modeling & Architecture Design  Total Points: 100 Points  Due Date: Module 4  Business Scenario: RetailMax is a national chain with over 200 retail stores across the United States. The leadership team wants to establish a modern Enterprise Data Warehouse (EDW) to analyze store sales performance across different locations, product categories, and time periods.  Assignment Questions Provided to StudentsQuestion 1: Dimensional Modeling Design (40 Points)Design a Star Schema tailored for tracking retail Point-of-Sale (POS) transactions. Your response must explicitly identify:  Fact Table: Define the precise table grain, foreign keys, and at least 3 additive numerical measures.  Dimension Tables: Define at least three dimension tables (e.g., Date, Product, Store), specifying primary keys and key descriptive attributes for each.  Question 2: Data Warehouse Architecture (30 Points)Differentiate between the Ralph Kimball (Dimensional Data Mart) approach and the Bill Inmon (Corporate Information Factory) approach.  Compare both methodologies in terms of architecture, speed to delivery, and modeling structure.  Recommend one approach for RetailMax and justify your decision based on business needs.  Question 3: ETL & Slowly Changing Dimensions (30 Points)Explain the concept of Slowly Changing Dimensions (SCD) in enterprise data warehousing.  Define and contrast SCD Type 1 and SCD Type 2 implementation techniques.  Explain which SCD strategy you would apply to the Customer dimension when a customer updates their residential home address, providing operational justification.  ","Score:
+68/100
+
+Strengths:
+*   **Question 1 (Dimensional Modeling):**
+    *   Correctly designed a star schema structure with a fact table and appropriate dimension tables (Date, Store, Product, Customer).
+    *   Identified appropriate foreign keys for the fact table.
+    *   Included at least three additive numerical measures (`units_sold`, `discount_amount`, `total_revenue`).
+    *   Used surrogate integer keys and `AUTO_INCREMENT` for primary keys, enhancing efficiency.
+*   **Question 2 (Data Warehouse Architecture):**
+    *   Accurately differentiated between the core principles of Ralph Kimball's (Dimensional Data Mart) and Bill Inmon's (Corporate Information Factory) approaches.
+    *   Provided a relevant recommendation for RetailMax (Kimball Architecture) with sound justification based on business needs (fast OLAP, quick deployment).
+*   **Question 3 (ETL & SCD):**
+    *   Correctly identified and applied SCD Type 2 as the appropriate strategy for handling customer address updates, with a valid operational justification (preserving historical accuracy).
+    *   Provided correct SQL DDL for implementing SCD Type 2 logic (expiring old record, inserting new record).
+
+Missing Points:
+*   **Question 1 (Dimensional Modeling):**
+    *   **Fact Table Grain:** Did not explicitly define the precise table grain (e.g., ""atomic line-item representing individual scanning events"").
+    *   **Fact Table Measures:** Missing `cost_amount` and explicit definition of `net_sales_amount` as a calculated/stored column. `receipt_number` was included but not explicitly identified as a degenerate dimension.
+    *   **Dimension Table Attributes:**
+        *   `Dim_Date`: Missing several key descriptive attributes (e.g., `day_of_week`, `day_of_month`, `day_of_year`, `week_of_year`, `month_name`). `is_weekend` was defined as `INT` instead of `BOOLEAN`.
+        *   `Dim_Store`: Missing `zip_code`.
+        *   `Dim_Product`: Missing `brand`.
+        *   `Dim_Customer`: Missing `zip_code`. Using `full_name` instead of `first_name` and `last_name` can be less flexible for analysis.
+    *   **Data Integrity:** Omitted `NOT NULL` constraints for many critical dimension attributes, which is crucial for data quality.
+    *   **SCD DDL Defaults:** Missing `DEFAULT` values for `expiration_date` and `is_active_flag` in `Dim_Customer` DDL, which are important for new SCD Type 2 records.
+*   **Question 2 (Data Warehouse Architecture):**
+    *   **Comparison Depth:** The comparison lacked depth and specific terminology (e.g., ""top-down/bottom-up,"" ""conformed dimensions,"" ""BUS Architecture""). It also did not provide specific timeframes for delivery as seen in the model answer.
+*   **Question 3 (ETL & SCD):**
+    *   **SCD Concept Explanation:** Did not explicitly explain the general concept of Slowly Changing Dimensions (SCD) in enterprise data warehousing.
+    *   **SCD Type 1 vs. Type 2 Contrast:** Did not explicitly define and contrast SCD Type 1 and SCD Type 2 implementation techniques as requested by the prompt.
+
+Feedback:
+Alex, your submission demonstrates a solid foundational understanding of dimensional modeling and data warehousing concepts. You've successfully designed a functional star schema and correctly applied SCD Type 2 logic, which are critical skills. Your architectural recommendation for RetailMax is also well-justified.
+
+To improve your answers in the future, focus on the following areas:
+
+1.  **Completeness and Precision in DDL:** For Question 1, ensure you explicitly define the grain of your fact table. Pay close attention to including all relevant descriptive attributes in your dimensions, as well as robust data types (e.g., `BOOLEAN` for flags, `TIMESTAMP` for date/time tracking in SCDs). Crucially, always include `NOT NULL` constraints for essential attributes to enforce data integrity, and consider `DEFAULT` values for SCD fields. Explicitly identifying degenerate dimensions and calculated measures will also enhance your design.
+
+2.  **Depth in Conceptual Explanations:** For Question 2, while your differentiation between Kimball and Inmon is correct, strive for more detail. Incorporate specific architectural terminology (e.g., ""top-down,"" ""bottom-up,"" ""conformed dimensions,"" ""BUS Architecture"") and provide more comprehensive comparisons, including typical implementation timelines and specific trade-offs.
+
+3.  **Address All Prompt Components:** For Question 3, you correctly applied SCD Type 2, but you missed two explicit parts of the question: explaining the general concept of SCD and defining/contrasting Type 1 and Type 2. Always review the prompt carefully to ensure all components of a multi-part question are addressed directly and thoroughly.
+
+Keep up the good work, and continue to refine your attention to detail and the depth of your explanations.",DATA WAREHOUSE,"Student Technical Assignment Submission
+Submitted by Alex Chen (USF-982341)
+Student Name: Alex Chen | Student ID: USF-982341
+Course: ISM 6205 - Data Warehousing & Business Intelligence
+Assignment Submission: Dimensional Modeling & Architecture Design
+1. Star Schema Physical Architecture
+Below is the SQL DDL implementation for the RetailMax point-of-sale star schema. The design utilizes surrogate integer keys for efficiency
+and defines constraints to ensure relational integrity.
+CREATE TABLE dim_date (
+    date_key INT PRIMARY KEY,
+    full_date DATE NOT NULL,
+    day_name VARCHAR(10),
+    month_num INT,
+    quarter_num INT,
+    year_num INT,
+    is_weekend INT
+);
+CREATE TABLE dim_store (
+    store_key INT PRIMARY KEY AUTO_INCREMENT,
+    store_code VARCHAR(20) UNIQUE,
+    store_name VARCHAR(100),
+    city VARCHAR(50),
+    state VARCHAR(2),
+    region VARCHAR(20)
+);
+CREATE TABLE dim_product (
+    product_key INT PRIMARY KEY AUTO_INCREMENT,
+    sku_code VARCHAR(30) UNIQUE,
+    product_name VARCHAR(100),
+    category_name VARCHAR(50),
+    unit_cost DECIMAL(10,2)
+);
+CREATE TABLE dim_customer (
+    customer_key INT PRIMARY KEY AUTO_INCREMENT,
+    customer_id VARCHAR(30),
+    full_name VARCHAR(100),
+    email_address VARCHAR(100),
+    street_address VARCHAR(150),
+    city VARCHAR(50),
+    state VARCHAR(2),
+    effective_date TIMESTAMP,
+    expiration_date TIMESTAMP,
+    is_active_flag INT
+);
+CREATE TABLE fact_sales (
+    sales_id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    date_key INT REFERENCES dim_date(date_key),
+    store_key INT REFERENCES dim_store(store_key),
+    product_key INT REFERENCES dim_product(product_key),
+    customer_key INT REFERENCES dim_customer(customer_key),
+    receipt_number VARCHAR(50),
+    units_sold INT,
+    unit_price DECIMAL(10,2),
+    discount_amount DECIMAL(10,2),
+    total_revenue DECIMAL(10,2)
+);
+2. Data Warehouse Architecture Strategy
+• Inmon Paradigm: Normalizes data into 3NF before populating dependent data marts. Guarantees a single version of truth across the
+enterprise but suffers from long implementation timelines.
+• Kimball Paradigm: Models data directly into dimensional star schemas (data marts) around business processes, linked by conformed
+dimensions. Delivers faster time-to-value and superior query performance.
+Decision for RetailMax: I recommend the Kimball Architecture. Retail analytics prioritized fast OLAP response times for store managers
+and quick deployment for BI reporting tools like Power BI.
+3. ETL Pipeline Implementation for SCD Type 2
+When a customer changes their residential address, SCD Type 2 must be used to preserve historical accuracy for past transactions.
+-- Step 1: Expire current customer profile record
+UPDATE dim_customer
+SET expiration_date = CURRENT_TIMESTAMP(),
+    is_active_flag = 0
+WHERE customer_id = 'CUST-10029' AND is_active_flag = 1;
+-- Step 2: Create new row with updated address and active status
+INSERT INTO dim_customer (
+    customer_id, full_name, email_address, street_address, city, state, effective_date, expiration_date, is_active_flag
+)
+VALUES (
+    'CUST-10029', 'Alex Chen', 'achen@usf.edu', '4202 E Fowler Ave', 'Tampa', 'FL',
+    CURRENT_TIMESTAMP(), '9999-12-31 23:59:59', 1
+);
+"
+MMM,"Assignment Metadata & InstructionsCourse: ISM 6205 - Data Warehousing & Business Intelligence  Assignment Title: Dimensional Modeling & Architecture Design  Total Points: 100 Points  Due Date: Module 4  Business Scenario: RetailMax is a national chain with over 200 retail stores across the United States. The leadership team wants to establish a modern Enterprise Data Warehouse (EDW) to analyze store sales performance across different locations, product categories, and time periods.  Assignment Questions Provided to StudentsQuestion 1: Dimensional Modeling Design (40 Points)Design a Star Schema tailored for tracking retail Point-of-Sale (POS) transactions. Your response must explicitly identify:  Fact Table: Define the precise table grain, foreign keys, and at least 3 additive numerical measures.  Dimension Tables: Define at least three dimension tables (e.g., Date, Product, Store), specifying primary keys and key descriptive attributes for each.  Question 2: Data Warehouse Architecture (30 Points)Differentiate between the Ralph Kimball (Dimensional Data Mart) approach and the Bill Inmon (Corporate Information Factory) approach.  Compare both methodologies in terms of architecture, speed to delivery, and modeling structure.  Recommend one approach for RetailMax and justify your decision based on business needs.  Question 3: ETL & Slowly Changing Dimensions (30 Points)Explain the concept of Slowly Changing Dimensions (SCD) in enterprise data warehousing.  Define and contrast SCD Type 1 and SCD Type 2 implementation techniques.  Explain which SCD strategy you would apply to the Customer dimension when a customer updates their residential home address, providing operational justification.  ","Score:
+86/100
+
+Strengths:
+*   **Question 1 (Dimensional Modeling):**
+    *   Correctly identified the core components of a star schema (fact table, dimension tables).
+    *   Fact table design is solid, including appropriate foreign keys, a degenerate dimension (`receipt_number`), and multiple additive measures (`units_sold`, `discount_amount`, `total_revenue`).
+    *   Dimension tables are generally well-structured with primary keys and relevant attributes.
+    *   Correctly incorporated SCD Type 2 attributes (`effective_date`, `expiration_date`, `is_active_flag`) into the `dim_customer` table.
+    *   Good use of SQL DDL syntax, including `PRIMARY KEY`, `AUTO_INCREMENT`, `UNIQUE`, and `REFERENCES`.
+*   **Question 2 (Data Warehouse Architecture):**
+    *   Provided clear and accurate differentiation between the Inmon and Kimball approaches, covering architecture, speed to delivery, and modeling structure.
+    *   Made a well-justified recommendation for the Kimball approach for RetailMax, aligning with the business needs for agile delivery and fast OLAP performance.
+*   **Question 3 (ETL & SCD):**
+    *   Correctly identified SCD Type 2 as the appropriate strategy for handling customer address changes.
+    *   Provided a valid operational justification for using SCD Type 2 (preserving historical accuracy for past transactions).
+    *   Demonstrated a strong understanding of SCD Type 2 implementation with accurate SQL DDL for updating and inserting customer records.
+
+Missing Points:
+*   **Question 1 (Dimensional Modeling):**
+    *   Did not explicitly state the fact table grain, though it was implicitly correct based on the DDL.
+    *   `Dim_Date` table is less comprehensive than the model, missing several useful time attributes (e.g., `day_of_week`, `day_of_month`, `day_of_year`, `week_of_year`, `month_name`).
+    *   `Dim_Store` and `Dim_Product` tables are missing a few descriptive attributes (e.g., `zip_code` for store, `brand` for product).
+    *   `Dim_Customer` uses `full_name` instead of separate `first_name` and `last_name`, which is less flexible for analytical purposes. It also missed `zip_code`.
+    *   The `fact_sales` table could have included `cost_amount` and used a `GENERATED ALWAYS AS` column for `total_revenue` for better data integrity and efficiency.
+*   **Question 3 (ETL & SCD):**
+    *   Did not explicitly explain the general concept of Slowly Changing Dimensions (SCDs) as requested.
+    *   The definition and contrast between SCD Type 1 and Type 2 were brief and lacked the explicit detail provided in the model answer regarding how each type handles historical data (e.g., Type 1 overwrites, Type 2 creates new records).
+
+Feedback:
+Alex, your submission demonstrates a solid understanding of dimensional modeling and data warehousing concepts. Your ability to translate business requirements into a functional star schema and implement SCD Type 2 logic is commendable.
+
+For **Question 1**, your star schema design is fundamentally sound, with correctly identified fact and dimension tables, appropriate foreign keys, and additive measures. You also correctly incorporated SCD Type 2 attributes into your `dim_customer` table. To enhance your design further, consider making your `dim_date` table more comprehensive by including a wider range of temporal attributes, as these are invaluable for time-based analysis. Additionally, ensure all relevant descriptive attributes are included in your dimension tables (e.g., `zip_code` for `Dim_Store` and `Dim_Customer`, `brand` for `Dim_Product`). Breaking `full_name` into `first_name` and `last_name` in `Dim_Customer` would also offer greater analytical flexibility. Explicitly stating the grain of your fact table is also a good practice.
+
+Your response to **Question 2** was excellent. You clearly differentiated between the Inmon and Kimball approaches and provided a well-reasoned justification for recommending the Kimball architecture for RetailMax, directly linking it to the business's need for agile delivery and fast OLAP performance.
+
+For **Question 3**, you correctly identified and implemented SCD Type 2 for the customer address change scenario, demonstrating a practical understanding of its application and providing accurate SQL. However, your explanation of the general concept of Slowly Changing Dimensions and the explicit contrast between Type 1 and Type 2 could be more detailed. Ensure you clearly define what each type entails and how they differ in their approach to managing historical data changes.
+
+Overall, a strong performance. Focus on adding more detail and comprehensiveness in your explanations and dimension attribute selection to achieve full marks.",DATA WAREHOUSE,"Student Technical Assignment Submission
+Submitted by Alex Chen (USF-982341)
+Student Name: Alex Chen | Student ID: USF-982341
+Course: ISM 6205 - Data Warehousing & Business Intelligence
+Assignment Submission: Dimensional Modeling & Architecture Design
+1. Star Schema Physical Architecture
+Below is the SQL DDL implementation for the RetailMax point-of-sale star schema. The design utilizes surrogate integer keys for efficiency
+and defines constraints to ensure relational integrity.
+CREATE TABLE dim_date (
+    date_key INT PRIMARY KEY,
+    full_date DATE NOT NULL,
+    day_name VARCHAR(10),
+    month_num INT,
+    quarter_num INT,
+    year_num INT,
+    is_weekend INT
+);
+CREATE TABLE dim_store (
+    store_key INT PRIMARY KEY AUTO_INCREMENT,
+    store_code VARCHAR(20) UNIQUE,
+    store_name VARCHAR(100),
+    city VARCHAR(50),
+    state VARCHAR(2),
+    region VARCHAR(20)
+);
+CREATE TABLE dim_product (
+    product_key INT PRIMARY KEY AUTO_INCREMENT,
+    sku_code VARCHAR(30) UNIQUE,
+    product_name VARCHAR(100),
+    category_name VARCHAR(50),
+    unit_cost DECIMAL(10,2)
+);
+CREATE TABLE dim_customer (
+    customer_key INT PRIMARY KEY AUTO_INCREMENT,
+    customer_id VARCHAR(30),
+    full_name VARCHAR(100),
+    email_address VARCHAR(100),
+    street_address VARCHAR(150),
+    city VARCHAR(50),
+    state VARCHAR(2),
+    effective_date TIMESTAMP,
+    expiration_date TIMESTAMP,
+    is_active_flag INT
+);
+CREATE TABLE fact_sales (
+    sales_id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    date_key INT REFERENCES dim_date(date_key),
+    store_key INT REFERENCES dim_store(store_key),
+    product_key INT REFERENCES dim_product(product_key),
+    customer_key INT REFERENCES dim_customer(customer_key),
+    receipt_number VARCHAR(50),
+    units_sold INT,
+    unit_price DECIMAL(10,2),
+    discount_amount DECIMAL(10,2),
+    total_revenue DECIMAL(10,2)
+);
+2. Data Warehouse Architecture Strategy
+• Inmon Paradigm: Normalizes data into 3NF before populating dependent data marts. Guarantees a single version of truth across the
+enterprise but suffers from long implementation timelines.
+• Kimball Paradigm: Models data directly into dimensional star schemas (data marts) around business processes, linked by conformed
+dimensions. Delivers faster time-to-value and superior query performance.
+Decision for RetailMax: I recommend the Kimball Architecture. Retail analytics prioritized fast OLAP response times for store managers
+and quick deployment for BI reporting tools like Power BI.
+3. ETL Pipeline Implementation for SCD Type 2
+When a customer changes their residential address, SCD Type 2 must be used to preserve historical accuracy for past transactions.
+-- Step 1: Expire current customer profile record
+UPDATE dim_customer
+SET expiration_date = CURRENT_TIMESTAMP(),
+    is_active_flag = 0
+WHERE customer_id = 'CUST-10029' AND is_active_flag = 1;
+-- Step 2: Create new row with updated address and active status
+INSERT INTO dim_customer (
+    customer_id, full_name, email_address, street_address, city, state, effective_date, expiration_date, is_active_flag
+)
+VALUES (
+    'CUST-10029', 'Alex Chen', 'achen@usf.edu', '4202 E Fowler Ave', 'Tampa', 'FL',
+    CURRENT_TIMESTAMP(), '9999-12-31 23:59:59', 1
+);
+"
