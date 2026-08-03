@@ -2,13 +2,14 @@
 
 ## Overview
 
-The AI-Assisted Grading System is a Generative AI-based application designed to evaluate open-ended exam answers consistently and efficiently.
+This project leverages Generative AI using gemini-2.5-flash, and LangChain to tackle a real-world problem: Consistent Answer Checking for Open-Ended Questions for assignments. By integrating Streamlit for an intuitive user interface, the project allows users to compare student answers with model answers, ensuring consistency and fairness in grading. The solution mimics a human teacher’s evaluation process while eliminating bias, providing feedback on both the content and language of the student’s answer.
 
-The system uses Large Language Models (LLMs) to compare student answers with reference answers, generate scores, identify missing concepts, and provide constructive feedback.
+## Background and Problem Statement
 
-The application was developed to support teaching assistants and instructors by reducing repetitive grading effort while maintaining human validation.
+In educational settings, consistency in grading is crucial. While a single teacher can maintain uniformity, variations arise when multiple assessors evaluate the same answers, particularly in competitive exams. This inconsistency can lead to unfair outcomes, even with predefined model answers and grading rubrics. Our system aims to address this challenge by automating the evaluation of open-ended answers with the help of large language models (LLMs).
 
 ---
+
 
 # Features
 
@@ -81,6 +82,85 @@ The application was developed to support teaching assistants and instructors by 
                   |
           PDF Report Generation
 ```
+
+---
+
+## Solution Approach
+
+I developed an AI-Assisted Grading System using Generative AI, LangChain, Gemini 2.5 Flash, and Streamlit.
+
+The application evaluates student responses by comparing them with instructor-provided model answers and generates structured feedback similar to an instructor's review process.
+
+The system performs the following tasks:
+
+- Compares student answers against reference answers to evaluate conceptual understanding.
+- Identifies correctly covered concepts and missing important points.
+- Generates a score based on answer quality and coverage of expected concepts.
+- Provides constructive feedback to help students understand areas of improvement.
+- Generates downloadable PDF evaluation reports for record keeping.
+
+---
+
+## How the System Works
+
+### Input
+
+The instructor provides:
+
+- Subject name
+- Exam question
+- Maximum marks
+- Model answer
+- Student answer
+
+Answers can be uploaded in multiple formats:
+
+- PDF
+- DOCX
+- XLSX
+- TXT
+
+---
+
+### Processing Workflow
+
+1. Uploaded documents are converted into text using document extraction modules.
+
+2. The extracted content is passed through a LangChain pipeline.
+
+3. Gemini 2.5 Flash evaluates the student answer against the model answer using a structured grading prompt.
+
+4. The system generates:
+
+- Score
+- Strengths
+- Missing concepts
+- Improvement feedback
+
+---
+
+### Output
+
+The application generates:
+
+- AI-assisted evaluation results
+- Student feedback
+- PDF grading reports
+- Historical grading records
+
+---
+
+## Human Validation Approach
+
+The AI model was used as an assistant rather than a replacement for manual evaluation.
+
+To ensure accuracy:
+
+- I manually reviewed approximately 10–12 assignments and compared AI-generated evaluations with my own grading.
+- I refined prompts based on differences between AI feedback and manual assessment.
+- After each evaluation, I reviewed the generated output before finalizing feedback shared with students.
+
+This ensured that AI improved grading efficiency while maintaining academic fairness and instructor oversight.
 
 ---
 
@@ -363,3 +443,19 @@ Human review remains the final decision-maker.
 ```bash
 streamlit run app.py
 ```
+-------
+
+## Impact
+
+The AI-assisted grading workflow significantly reduced repetitive grading effort.
+
+Results:
+
+- Evaluated approximately 24 assignments per student for a class of 55 students.
+- Reduced weekly grading time from approximately 8–10 hours to around 2 hours.
+- Maintained final human validation for accuracy and fairness.
+- Improved consistency in evaluating open-ended responses.
+
+The project allowed me to spend more time on academic projects and teaching responsibilities while maintaining grading quality.
+
+
